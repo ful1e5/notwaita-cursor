@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [unreleased]
 
+### Added
+
+-   Hyprcursor theme variants (`Notwaita-*-Hyprcursor`), built from the SVG sources with
+    `build-hyprcursor.sh`. Rendered from vector at any size the compositor requests.
+
 ## [v1.0.0-alpha1] - 11 June 2024
 
 ### What's New?

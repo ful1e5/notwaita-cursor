@@ -59,3 +59,45 @@ jobs:
 
       - name: Build
         run: yarn build
+
+  hyprcursor:
+    runs-on: ubuntu-latest
+    # Hyprcursors are built from the SVG sources directly, so this job needs
+    # neither cbmp nor clickgen. `hyprcursor-util` is not packaged for Ubuntu,
+    # hence the Arch container.
+    container: archlinux:latest
+
+    steps:
+      - name: Installing Dependencies
+        run: pacman -Syu --noconfirm git python hyprcursor tar xz
+
+      - uses: actions/checkout@v4
+
+      - name: Print hyprcursor version
+        run: pacman -Q hyprcursor
+
+      - name: Build
+        run: bash build-hyprcursor.sh
+
+      - name: Verify Themes
+        run: |
+          shapes=$(grep -c '^\[cursors\.' configs/x.build.toml)
+          shapes=$((shapes - 1)) # minus [cursors.fallback_settings]
+
+          for theme in themes/Notwaita-*-Hyprcursor; do
+            test -f "$theme/manifest.hl" || { echo "$theme: missing manifest.hl"; exit 1; }
+
+            built=$(find "$theme/hyprcursors" -name '*.hlc' | wc -l)
+            if [ "$built" -ne "$shapes" ]; then
+              echo "$theme: built $built shapes, expected $shapes"
+              exit 1
+            fi
+
+            echo "$theme: $built shapes"
+          done
+
+      - name: Upload Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: hyprcursors
+          path: bin/*.tar.xz
