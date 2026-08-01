@@ -38,6 +38,11 @@ A cursor theme inspired by the Adwaita icons from the GNOME Project for `Windows
 <kbd>88</kbd>
 <kbd>96</kbd>
 
+### Hyprcursor Sizes:
+
+Hyprcursors ship as SVG with `resize_algorithm = none`. The compositor renders each shape
+from vector at whatever size it asks for, so there is no size list.
+
 ### Windows Cursor Size:
 
 | size | Regular (× ²⁄₃) | Large (× ⁴⁄₅) | Extra-Large (× 1) |
@@ -90,6 +95,54 @@ rm ~/.icons/Notwaita-*                         # Remove from local users
 sudo rm /usr/share/icons/Notwaita-*            # Remove from all users
 ```
 
+#### Linux/Hyprcursor
+
+This repo ships Hyprcursor themes separately from the XCursor ones, named
+`Notwaita-*-Hyprcursor`. Both formats live in the same icon directories. Install them
+side by side.
+
+**Installation:**
+
+```bash
+tar -xvf Notwaita-Black-Hyprcursor.tar.xz            # extract `.tar.xz`
+mv Notwaita-*-Hyprcursor ~/.local/share/icons/       # Install to local users
+sudo mv Notwaita-*-Hyprcursor /usr/share/icons/      # Install to all users
+```
+
+Then set it in `hyprland.conf`:
+
+```ini
+env = HYPRCURSOR_THEME,Notwaita-Black-Hyprcursor
+env = HYPRCURSOR_SIZE,24
+
+# XWayland and apps without hyprcursor support still use XCursor,
+# so keep pointing those at the XCursor theme
+env = XCURSOR_THEME,Notwaita-Black
+env = XCURSOR_SIZE,24
+```
+
+**Uninstallation:**
+
+```bash
+rm -rf ~/.local/share/icons/Notwaita-*-Hyprcursor   # Remove from local users
+sudo rm -rf /usr/share/icons/Notwaita-*-Hyprcursor  # Remove from all users
+```
+
+**Serving both formats under one theme name:**
+
+Some theme pickers set `HYPRCURSOR_THEME` and `XCURSOR_THEME` from one value, so the name
+needs to resolve in both formats. Copy the Hyprcursor files into the installed XCursor
+theme instead of keeping a separate directory:
+
+```bash
+cp -r Notwaita-Black-Hyprcursor/manifest.hl \
+      Notwaita-Black-Hyprcursor/hyprcursors \
+      ~/.local/share/icons/Notwaita-Black/
+```
+
+`Notwaita-Black` then resolves in both formats: hyprcursor reads `manifest.hl` from the
+theme directory, XCursor reads `cursors/`.
+
 #### Windows
 
 **Installation:**
@@ -131,6 +184,43 @@ Run the `uninstall.bat` script packed with the `.zip` archive
 4. `yarn install`
 5. `yarn generate`
 6. See [Installing Notwaita Cursor](#installing-notwaita-cursor).
+
+### Building Hyprcursors
+
+The Hyprcursor build uses the same [svg](./svg) sources and pulls shape data (hotspots,
+aliases, animation frames) from the same [configs/x.build.toml](./configs/x.build.toml),
+so the two formats stay in sync. It ships the SVGs as-is, skipping `cbmp` and `ctgen`, so
+there is no bitmap rendering step.
+
+**Prerequisites:**
+
+-   Python version 3.11 or higher
+-   [hyprcursor](https://github.com/hyprwm/hyprcursor) (provides `hyprcursor-util`)
+
+**Build:**
+
+```bash
+yarn build:hyprcursor   # or: bash build-hyprcursor.sh
+```
+
+This writes the working themes to `hyprcursors/`, the compiled themes to
+`themes/Notwaita-*-Hyprcursor/` and the archives to `bin/`.
+
+To rebuild a single theme, or to tweak the generated `meta.hl` files by hand before
+compiling:
+
+```bash
+python3 scripts/gen-hyprcursor.py -o hyprcursors -t Notwaita-Black
+hyprcursor-util --create hyprcursors/Notwaita-Black --output themes
+```
+
+`hyprcursor-util` names its output after the theme with a `theme_` prefix, so this writes
+`themes/theme_Notwaita-Black`; the build script renames it to `Notwaita-Black-Hyprcursor`.
+
+Colors come from [render.json](./render.json), the same file `cbmp` uses, so the
+[color customization](#customize-colors) below applies to Hyprcursors as well. Size
+customization does not apply. Hyprcursors are vector and scale to any size the compositor
+requests.
 
 ### Getting Started
 
