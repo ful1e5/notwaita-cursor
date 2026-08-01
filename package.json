@@ -4,9 +4,10 @@
     "cbmp": "^1.1.1"
   },
   "scripts": {
-    "clean": "rm -rf bin bitmaps themes",
+    "clean": "rm -rf bin bitmaps themes hyprcursors",
     "render": "npx cbmp render.json",
     "build": "bash build.sh",
+    "build:hyprcursor": "bash build-hyprcursor.sh",
     "generate": "npx cbmp render.json && bash build.sh"
   }
 }
