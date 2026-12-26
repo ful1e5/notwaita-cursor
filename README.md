@@ -162,7 +162,24 @@ The process of creating custom cursor themes involves two main steps:
 npx cbmp [...] -bc '<hex>' -oc '<hex>' -wc '<hex>'
 ```
 
-Alternatively, you can provide a JSON configuration file to render SVG files, which contains a sequence of `cbmp` commands:
+These options can't change the watch spinner color (`#FFFF00`), so it stays yellow. To set all four colors, add your theme to `render.json`:
+
+```json
+{
+  "Notwaita-Pink": {
+    "dir": "svg",
+    "out": "bitmaps/Notwaita-Pink",
+    "colors": [
+      { "match": "#00FF00", "replace": "#FF00CC" },
+      { "match": "#0000FF", "replace": "#000000" },
+      { "match": "#FF0000", "replace": "#FF00CC" },
+      { "match": "#FFFF00", "replace": "#FFFFFF" }
+    ]
+  }
+}
+```
+
+The colors above are base, outline, watch background and watch spinner, in that order. Then render it with:
 
 ```bash
 npx cbmp render.json
