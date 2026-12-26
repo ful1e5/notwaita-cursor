@@ -71,7 +71,7 @@ win_sizes = 64
 win_name = 'Work'
 
 [cursors.grabbing]
-png = 'dnd-none.png'
+png = 'grabbing.png'
 x_hotspot = 135
 y_hotspot = 78
 win_name = 'Grabbing'
