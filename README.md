@@ -94,8 +94,9 @@ sudo rm /usr/share/icons/Notwaita-*            # Remove from all users
 
 **Installation:**
 
-1. Unzip `.zip` file
-2. Open unziped directory in Explorer, and **right click** on `install.inf`.
+1. Download `Notwaita-<color>-Windows.zip` from the [Release Page](https://github.com/ful1e5/notwaita-cursor/releases) and unzip it.
+   The other downloads (`.tar.xz` and `bitmaps.zip`) don't include `install.inf`.
+2. Open one of the size folders (e.g. `Notwaita-Black-Regular-Windows`) in Explorer, and **right click** on `install.inf`.
 3. Click 'Install' from the context menu, and authorize the modifications to your system.
 4. Open Control Panel > Personalization and Appearance > Change mouse pointers,
    and select **Notwaita Cursors**.
